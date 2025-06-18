@@ -81,10 +81,11 @@ exports.createTask = async (req, res) => {
     }
 
     // Validate scope enum
-    const allowedScopes = ['project', 'task', 'invoice', 'activity', 'member'];
-    if (scope && !allowedScopes.includes(scope)) {
-      return res.status(400).json({ message: `Invalid scope value. Allowed values are: ${allowedScopes.join(', ')}` });
-    }
+    // Removed fixed allowedScopes validation to allow dynamic scopes from project.job_scope
+    // const allowedScopes = ['project', 'task', 'invoice', 'activity', 'member'];
+    // if (scope && !allowedScopes.includes(scope)) {
+    //   return res.status(400).json({ message: `Invalid scope value. Allowed values are: ${allowedScopes.join(', ')}` });
+    // }
 
     // Parse due_date string to Date object if present and not null
     let parsedDueDate = null;
@@ -132,10 +133,10 @@ exports.updateTask = async (req, res) => {
       }
     }
 
-    if (scope && !allowedScopes.includes(scope)) {
-      console.error(`Invalid scope value received: ${scope}. Allowed values: ${allowedScopes.join(', ')}`);
-      return res.status(400).json({ message: `Invalid scope value: ${scope}. Allowed values are: ${allowedScopes.join(', ')}` });
-    }
+    // if (scope && !allowedScopes.includes(scope)) {
+    //   console.error(`Invalid scope value received: ${scope}. Allowed values: ${allowedScopes.join(', ')}`);
+    //   return res.status(400).json({ message: `Invalid scope value: ${scope}. Allowed values are: ${allowedScopes.join(', ')}` });
+    // }
 
     if (status && !allowedStatuses.includes(status)) {
       console.error(`Invalid status value received: ${status}. Allowed values: ${allowedStatuses.join(', ')}`);

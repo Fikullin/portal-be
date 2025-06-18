@@ -69,7 +69,7 @@ exports.getProjectById = async (req, res) => {
 // Create a new project
 exports.createProject = async (req, res) => {
   try {
-    const {
+    let {
       name,
       description,
       job_scope,
@@ -83,6 +83,15 @@ exports.createProject = async (req, res) => {
       start_date,
       end_date
     } = req.body;
+
+    // Validate and format job_scope
+    if (!job_scope || (typeof job_scope === 'string' && job_scope.trim() === '')) {
+      job_scope = 'project,task,invoice,activity,member';
+    } else if (Array.isArray(job_scope)) {
+      job_scope = job_scope.join(',');
+    } else if (typeof job_scope !== 'string') {
+      job_scope = String(job_scope);
+    }
 
     // Create the project
     const project = await Project.create({
@@ -111,7 +120,7 @@ exports.createProject = async (req, res) => {
 exports.updateProject = async (req, res) => {
   try {
     const { id } = req.params;
-    const {
+    let {
       name,
       description,
       job_scope,
@@ -124,6 +133,15 @@ exports.updateProject = async (req, res) => {
       start_date,
       end_date
     } = req.body;
+
+    // Validate and format job_scope
+    if (!job_scope || (typeof job_scope === 'string' && job_scope.trim() === '')) {
+      job_scope = 'project,task,invoice,activity,member';
+    } else if (Array.isArray(job_scope)) {
+      job_scope = job_scope.join(',');
+    } else if (typeof job_scope !== 'string') {
+      job_scope = String(job_scope);
+    }
 
     const project = await Project.findByPk(id);
 
