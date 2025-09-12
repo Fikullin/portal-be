@@ -18,7 +18,7 @@ async function syncDatabase() {
       console.log(`Migration stdout: ${stdout}`);
       
       // After migrations, sync any remaining models
-      sequelize.sync({ alter: true })
+      sequelize.sync({ force: true })
         .then(() => {
           console.log('Database synchronized successfully');
           process.exit(0);

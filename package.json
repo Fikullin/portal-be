@@ -1,5 +1,5 @@
 {
-  "name": "sirams-x-backend",
+  "name": "berita-x-backend",
   "version": "1.0.0",
   "description": "backend",
   "main": "server.js",
@@ -12,7 +12,7 @@
     "migrate:undo:all": "sequelize db:migrate:undo:all",
     "seed": "sequelize db:seed:all",
     "seed:undo:all": "sequelize db:seed:undo:all",
-    "create-admin": "node scripts/create-admin.js",
+    "create-admin": "node scripts/create_admin_user.js",
     "reset-admin-password": "node scripts/reset-admin-password.js",
     "reset-db": "node scripts/reset-database.js"
   },
