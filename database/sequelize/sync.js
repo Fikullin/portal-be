@@ -17,16 +17,16 @@ async function syncDatabase() {
       }
       console.log(`Migration stdout: ${stdout}`);
       
-      // After migrations, sync any remaining models
-      sequelize.sync({ force: true })
-        .then(() => {
-          console.log('Database synchronized successfully');
-          process.exit(0);
-        })
-        .catch((syncError) => {
-          console.error('Error synchronizing database:', syncError);
-          process.exit(1);
-        });
+    // After migrations, sync any remaining models
+    sequelize.sync()
+      .then(() => {
+        console.log('Database synchronized successfully');
+        process.exit(0);
+      })
+      .catch((syncError) => {
+        console.error('Error synchronizing database:', syncError);
+        process.exit(1);
+      });
     });
   } catch (error) {
     console.error('Error in database sync process:', error);
